@@ -1,5 +1,3 @@
-## Installation
-
 Add this line to your application's Gemfile:
 
 ```ruby
@@ -16,4 +14,22 @@ Or install it yourself as:
 
 ```
 $ gem install ruby-spark
+```
+
+### Install Apache Spark
+
+To install latest supported Spark. Project is build by [SBT](ext/spark/build.sbt).
+
+```
+$ ruby-spark build
+```
+
+More options ([default versions here](lib/spark/cli.rb)).
+
+```
+$ ruby-spark build --hadoop-version HADOOP_VERSION \
+                   --spark-home TARGET_DIRECTORY \
+                   --spark-core CORE_VERSION \
+                   --spark-version SPARK_VERSION \
+                   --scala-version SCALA_VERSION
 ```
