@@ -18,13 +18,13 @@ $ gem install ruby-spark
 
 ### Install Apache Spark
 
-To install latest supported Spark. Project is build by [SBT](ext/spark/build.sbt).
+To install latest supported Spark. Project is build by [SBT](/ondra-m/ruby-spark/blob/master/ext/spark/build.sbt).
 
 ```
 $ ruby-spark build
 ```
 
-More options ([default versions here](lib/spark/cli.rb)).
+More options ([default versions here](/ondra-m/ruby-spark/blob/master/lib/spark/build.rb)).
 
 ```
 $ ruby-spark build --hadoop-version HADOOP_VERSION \
