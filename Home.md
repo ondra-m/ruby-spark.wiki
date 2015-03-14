@@ -11,6 +11,7 @@
 - [RDD](RDD)
 - [Shared variables](Shared-variables)
 - [Mllib](Mllib)
+  - [LabelPoint, Vector, Matrix](Mllib-data)
   - [Regression](Regression)
   - [Classification](Classification)
   - [Clustering](Clustering)
