@@ -1,6 +1,6 @@
 On ruby you cannot do something like this
 
-```
+```ruby
 proc = Proc.new do |x|
  x * 2
 end
