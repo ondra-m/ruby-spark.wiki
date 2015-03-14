@@ -1,5 +1,7 @@
 There are 3 way to configure ruby-spark and spark.
 
+- [Default configuration](/ondra-m/ruby-spark/blob/master/lib/spark/config.rb)
+
 ### By environment variable
 
 ```bash
@@ -12,10 +14,10 @@ This muts be done before starting.
 
 ```ruby
 Spark.config do
-   set_app_name "RubySpark"
-   set_master "local[*]"
-   set 'spark.ruby.batch_size', 100
-   set 'spark.ruby.serializer', 'oj'
+  set_app_name "RubySpark"
+  set_master "local[*]"
+  set 'spark.ruby.batch_size', 100
+  set 'spark.ruby.serializer', 'oj'
 end
 ```
 
