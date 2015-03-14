@@ -1,6 +1,6 @@
 More informations:
 
-- http://spark.apache.org/docs/latest/mllib-linear-methods.html
+- http://spark.apache.org/docs/latest/mllib-classification-regression.html
 
 ### Implemented methods
 
