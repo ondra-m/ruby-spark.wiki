@@ -1,13 +1,13 @@
 Single file
 
 ```ruby
-$sc.text_file("spec/inputs/numbers_1_100.txt", workers_num, custom_options)
+$sc.text_file(FILE, workers_num, custom_options)
 ```
 
 All files on directory
 
 ```ruby
-$sc.whole_text_files("spec/inputs", workers_num, custom_options)
+$sc.whole_text_files(DIRECTORY, workers_num, custom_options)
 ```
 
 Direct
