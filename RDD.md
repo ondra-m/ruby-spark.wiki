@@ -5,7 +5,7 @@ For complete methods list check
 
 ### Examples
 
-**Sum of numbers**
+Sum of numbers
 
 ```ruby
 $sc.parallelize(0..10).sum
@@ -15,7 +15,7 @@ $sc.parallelize(0..10).sum
 Words count
 
 ```ruby
-rdd = sc.text_file(PATH)
+rdd = $sc.text_file(PATH)
 
 rdd = rdd.flat_map(lambda{|line| line.split})
          .map(lambda{|word| [word, 1]})
@@ -27,7 +27,7 @@ rdd.collect_as_hash
 To string
 
 ```ruby
-rdd = sc.parallelize(0..10)
+rdd = $sc.parallelize(0..10)
 rdd.map(:to_s).collect
 ```
 
@@ -44,9 +44,22 @@ def replacing(word)
   end
 end
 
-rdd = sc.text_file('text.txt')
+rdd = $sc.text_file('text.txt')
 rdd = rdd.flat_map(lambda{|line| line.split})
 rdd = rdd.map(method(:replacing))
 rdd = rdd.bind(replace_to: replace_to)
 rdd.collect
+```
+
+Caching
+
+```ruby
+rdd = $sc.parallelize(0...5, 1).map(lambda{|x| sleep(1); x})
+
+rdd.collect # waiting 5s
+
+rdd.cache
+
+rdd.collect # waiting 5s
+rdd.collect # waiting 0s
 ```
