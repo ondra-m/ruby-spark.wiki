@@ -1,3 +1,5 @@
+## Starting
+
 You can use Ruby Spark via interactive shell
 
 ```
@@ -9,23 +11,34 @@ Or on existing project
 ```ruby
 require 'ruby-spark'
 Spark.start
-
-Spark.sc # => context
 ```
 
-If you want configure Spark first. See [configurations](#configuration) for more details.
-
+If you want configure Spark first. See [configurations page](Configuration) for more details.
 
 ```ruby
 require 'ruby-spark'
 
 Spark.load_lib(spark_home)
 Spark.config do
-  set_app_name "RubySpark"
+  set_app_name 'RubySpark'
   set 'spark.ruby.batch_size', 100
   set 'spark.ruby.serializer', 'oj'
 end
 Spark.start
+```
 
-Spark.sc # => context
+Context
+
+```ruby
+Spark.context
+Spark.sc
+```
+
+## Stopping
+
+Context is automatically stopped when program is ended but you can also use this
+
+```ruby
+# Stop context, clear config and kill all workers
+Spark.stop
 ```
