@@ -7,14 +7,14 @@ For complete methods list check
 
 Sum of numbers
 
-```
+```ruby
 $sc.parallelize(0..10).sum
 # => 55
 ```
 
 Words count
 
-```
+```ruby
 rdd = sc.text_file(PATH)
 
 rdd = rdd.flat_map(lambda{|line| line.split})
@@ -26,14 +26,14 @@ rdd.collect_as_hash
 
 To string
 
-```
+```ruby
 rdd = sc.parallelize(0..10)
 rdd.map(:to_s).collect
 ```
 
 Bind object
 
-```
+```ruby
 replace_to = '***'
 
 def replacing(word)
