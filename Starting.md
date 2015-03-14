@@ -1,5 +1,3 @@
-## Starting
-
 You can use Ruby Spark via interactive shell
 
 ```
