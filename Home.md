@@ -7,6 +7,7 @@
 ### Usage
 
 - [Uploading data](Uploading)
+- [Passing function](PassingFunction)
 - [RDD](RDD)
 - [Shared variables](SharedVariables)
 - [Mllib](Mllib)
