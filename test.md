@@ -119,31 +119,19 @@ $sc.parallelize(0..10).sum
 Words count using methods
 
 ```ruby
-def split_line(line)
-  line.split
-end
+rdd = $sc.text_file(PATH)
 
-def map(x)
-  [x,1]
-end
+rdd = rdd.flat_map(lambda{|line| line.split})
+         .map(lambda{|word| [word, 1]})
+         .reduce_by_key(lambda{|a, b| a+b})
 
-def reduce(x,y)
-  x+y
-end
-
-rdd = $sc.text_file("spec/inputs/lorem_300.txt")
-rdd = rdd.flat_map(:split_line)
-rdd = rdd.map(:map)
-rdd = rdd.reduce_by_key(:reduce)
 rdd.collect_as_hash
-
-# => {word: count}
 ```
 
 Estimating pi with a custom serializer
 
 ```ruby
-slices = 2
+slices = 3
 n = 100000 * slices
 
 def map(_)
@@ -157,8 +145,8 @@ def map(_)
   end
 end
 
-rdd = $sc.parallelize(1..n, slices, serializer: "oj")
-rdd = rdd.map(:map)
+rdd = Spark.context.parallelize(1..n, slices, serializer: 'oj')
+rdd = rdd.map(method(:map))
 
-puts "Pi is roughly %f" % (4.0 * rdd.sum / n)
+puts 'Pi is roughly %f' % (4.0 * rdd.sum / n)
 ```
