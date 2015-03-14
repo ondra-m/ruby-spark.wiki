@@ -6,10 +6,10 @@
 
 ### Usage
 
-- [Uploading data](UploadingData)
-- [Passing function](PassingFunction)
+- [Uploading data](Uploading-data)
+- [Passing function](Passing-function)
 - [RDD](RDD)
-- [Shared variables](SharedVariables)
+- [Shared variables](Shared-variables)
 - [Mllib](Mllib)
   - [Regression](Regression)
   - [Classification](Classification)
