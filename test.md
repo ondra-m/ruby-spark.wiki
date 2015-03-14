@@ -156,7 +156,6 @@ Linear regression
 ```ruby
 Spark::Mllib.import
 
-# Dense vectors
 data = [
   LabeledPoint.new(0.0, [0.0]),
   LabeledPoint.new(1.0, [1.0]),
