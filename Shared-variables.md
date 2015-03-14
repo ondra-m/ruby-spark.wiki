@@ -1,0 +1,66 @@
+## Broadcast
+
+Broadcast a read-only variable
+
+```ruby
+# New broadcast with ID=1
+broadcast1 = $sc.broadcast('a', 1)
+
+# New broadcast with ID=2
+broadcast2 = $sc.broadcast('b', 2)
+
+# New broadcast
+broadcast3 = $sc.broadcast([1,2,3])
+broadcast3.id # => 3
+
+func = Proc.new do |part, index|
+  [
+    Broadcast[1] * index,
+    Broadcast[2] * index,
+    Broadcast.get(3).reduce(:+)
+  ]
+end
+
+rdd = $sc.parallelize(0..5, 4)
+rdd = rdd.broadcast(broadcast1, broadcast2).broadcast(broadcast3)
+rdd = rdd.map_partitions_with_index(func)
+rdd.collect
+```
+
+## Accumulator
+
+A shared variable that can be accumulated, i.e., has a commutative and associative "add"
+operation. Worker tasks on a Spark cluster can add values to an Accumulator with the `+=`
+operator, but only the driver program is allowed to access its value, using value.
+Updates from the workers get propagated automatically to the driver program.
+
+```ruby
+accum1 = $sc.accumulator(0, 1)
+accum2 = $sc.accumulator(1, 2, :*, 1)
+accum3 = $sc.accumulator(0, 3, lambda{|max, val| val > max ? val : max})
+
+accum1 += 1
+
+accum2.add(2)
+accum2.add(2)
+accum2.add(2)
+
+accum3.add(9)
+accum3.add(6)
+accum3.add(7)
+
+accum1.value # => 1
+accum2.value # => 8
+accum3.value # => 9
+
+func = Proc.new do |_, index|
+  Accumulator[1].add(1)
+  Accumulator[2].add(2)
+  Accumulator[3].add(index * 10)
+end
+
+rdd = $sc.parallelize(0..4, 4)
+rdd = rdd.accumulator(accum1, accum2).accumulator(accum3)
+rdd = rdd.map_partitions_with_index(func)
+rdd.collect
+```
