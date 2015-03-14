@@ -14,7 +14,8 @@ This muts be done before starting.
 Spark.config do
   set_app_name "RubySpark"
   set_master "local[*]"
-  set "spark.ruby.serializer", "oj"
+   set 'spark.ruby.batch_size', 100
+   set 'spark.ruby.serializer', 'oj'
 end
 ```
 
