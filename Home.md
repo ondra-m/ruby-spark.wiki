@@ -1,7 +1,7 @@
-# Ruby Spark
+### Before usage
 
-## Before usage
+- [Installation](Installation)
+- [Configuration](Configuration)
+- [Starting](Starting)
 
-[Installation](Installation)
-
-## Usage
+### Usage
