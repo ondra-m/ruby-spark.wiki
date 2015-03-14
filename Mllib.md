@@ -6,13 +6,13 @@ All methods can be found at [mllib.rb](/ondra-m/ruby-spark/blob/master/lib/spark
 
 For example you can use
 
-```
+```ruby
 Spark::Mllib::LinearRegressionWithSGD.train(...)
 ```
 
 or import all classes to specific class
 
-```
+```ruby
 Spark:Mllib.import(CLASS) # default CLASS is Object
 
 LinearRegressionWithSGD.train(...)
