@@ -1,0 +1,25 @@
+There are 3 way to configure ruby-spark and spark.
+
+### By environment variable
+
+```bash
+SPARK_RUBY_SERIALIZER="oj" bin/ruby-spark pry
+```
+
+### By configuration
+
+This muts be done before starting.
+
+```ruby
+Spark.config do
+  set_app_name "RubySpark"
+  set_master "local[*]"
+  set "spark.ruby.serializer", "oj"
+end
+```
+
+### During data uploading
+
+```ruby
+$sc.parallelize(1..10, 3, serializer: "oj")
+```
