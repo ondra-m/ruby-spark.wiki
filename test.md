@@ -150,3 +150,20 @@ rdd = rdd.map(method(:map))
 
 puts 'Pi is roughly %f' % (4.0 * rdd.sum / n)
 ```
+
+Linear regression
+
+```ruby
+Spark::Mllib.import
+
+# Dense vectors
+data = [
+  LabeledPoint.new(0.0, [0.0]),
+  LabeledPoint.new(1.0, [1.0]),
+  LabeledPoint.new(3.0, [2.0]),
+  LabeledPoint.new(2.0, [3.0])
+]
+lrm = LinearRegressionWithSGD.train($sc.parallelize(data), initial_weights: [1.0])
+
+lrm.predict([0.0])
+```
