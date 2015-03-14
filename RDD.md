@@ -5,7 +5,7 @@ For complete methods list check
 
 ### Examples
 
-Sum of numbers
+#### Sum of numbers
 
 ```ruby
 $sc.parallelize(0..10).sum
