@@ -7,3 +7,7 @@ More informations:
 ##### KMeans
 
 - [clustering/kmeans.rb](/ondra-m/ruby-spark/blob/master/lib/spark/mllib/clustering/kmeans.rb)
+
+##### GaussianMixture
+
+- [clustering/gaussian_mixture.rb](/ondra-m/ruby-spark/blob/master/lib/spark/mllib/clustering/gaussian_mixture.rb)
