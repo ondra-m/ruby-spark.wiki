@@ -34,6 +34,8 @@ operation. Worker tasks on a Spark cluster can add values to an Accumulator with
 operator, but only the driver program is allowed to access its value, using value.
 Updates from the workers get propagated automatically to the driver program.
 
+There can be a little delay of synchronization (stage is done but accumulator is not yet updated) because of this problem http://stackoverflow.com/questions/28560133/ruby-server-java-scala-client-deadlock.
+
 ```ruby
 accum1 = $sc.accumulator(0, 1)
 accum2 = $sc.accumulator(1, 2, :*, 1)
