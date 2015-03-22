@@ -4,14 +4,74 @@ More informations:
 
 ### Implemented methods
 
-##### LinearRegressionWithSGD
+#### LinearRegressionWithSGD
 
 - [regression/linear.rb](/ondra-m/ruby-spark/blob/master/lib/spark/mllib/regression/linear.rb)
 
-##### LassoWithSGD
+```ruby
+data = [
+  LabeledPoint.new(0.0, [0.0]),
+  LabeledPoint.new(1.0, [1.0]),
+  LabeledPoint.new(3.0, [2.0]),
+  LabeledPoint.new(2.0, [3.0])
+]
+lrm = LinearRegressionWithSGD.train($sc.parallelize(data), initial_weights: [1.0])
+
+lrm.intercept # => 0.0
+lrm.weights   # => [0.9285714285714286]
+
+lrm.predict([0.0]) < 0.5
+# => true
+
+lrm.predict([1.0]) - 1 < 0.5
+# => true
+
+lrm.predict(SparseVector.new(1, {0 => 1.0})) - 1 < 0.5
+# => true
+```
+
+#### LassoWithSGD
 
 - [regression/lasso.rb](/ondra-m/ruby-spark/blob/master/lib/spark/mllib/regression/lasso.rb)
 
-##### RidgeRegressionWithSGD
+```ruby
+data = [
+  LabeledPoint.new(0.0, [0.0]),
+  LabeledPoint.new(1.0, [1.0]),
+  LabeledPoint.new(3.0, [2.0]),
+  LabeledPoint.new(2.0, [3.0])
+]
+lrm = LassoWithSGD.train($sc.parallelize(data), initial_weights: [1.0])
+
+lrm.predict([0.0]) - 0 < 0.5
+# => true
+
+lrm.predict([1.0]) - 1 < 0.5
+# => true
+
+lrm.predict(SparseVector.new(1, {0 => 1.0})) - 1 < 0.5
+# => true
+```
+
+#### RidgeRegressionWithSGD
 
 - [regression/ridge.rb](/ondra-m/ruby-spark/blob/master/lib/spark/mllib/regression/ridge.rb)
+
+```ruby
+data = [
+    LabeledPoint.new(0.0, [0.0]),
+    LabeledPoint.new(1.0, [1.0]),
+    LabeledPoint.new(3.0, [2.0]),
+    LabeledPoint.new(2.0, [3.0])
+]
+lrm = RidgeRegressionWithSGD.train($sc.parallelize(data), initial_weights: [1.0])
+
+lrm.predict([0.0]) - 0 < 0.5
+# => true
+
+lrm.predict([1.0]) - 1 < 0.5
+# => true
+
+lrm.predict(SparseVector.new(1, {0 => 1.0})) - 1 < 0.5
+# => true
+```
