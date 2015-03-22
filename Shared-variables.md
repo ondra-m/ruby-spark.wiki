@@ -37,9 +37,9 @@ Updates from the workers get propagated automatically to the driver program.
 There can be a little delay of synchronization (stage is done but accumulator is not yet updated) because of this problem http://stackoverflow.com/questions/28560133/ruby-server-java-scala-client-deadlock.
 
 ```ruby
-accum1 = $sc.accumulator(0, 1)
-accum2 = $sc.accumulator(1, 2, :*, 1)
-accum3 = $sc.accumulator(0, 3, lambda{|max, val| val > max ? val : max})
+accum1 = $sc.accumulator(1)
+accum2 = $sc.accumulator(2, :*, 1)
+accum3 = $sc.accumulator(3, lambda{|max, val| val > max ? val : max})
 
 accum1 += 1
 
@@ -51,18 +51,22 @@ accum3.add(9)
 accum3.add(6)
 accum3.add(7)
 
-accum1.value # => 1
-accum2.value # => 8
+accum1.value # => 2
+accum2.value # => 16
 accum3.value # => 9
 
 func = Proc.new do |_, index|
-  Accumulator[1].add(1)
-  Accumulator[2].add(2)
-  Accumulator[3].add(index * 10)
+  accum1.add(1)
+  accum2.add(2)
+  accum3.add(index * 10)
 end
 
 rdd = $sc.parallelize(0..4, 4)
-rdd = rdd.accumulator(accum1, accum2).accumulator(accum3)
+rdd = rdd.bind(accum1: accum1, accum2: accum2, accum3: accum3)
 rdd = rdd.map_partitions_with_index(func)
 rdd.collect
+
+accum1.value # => 6
+accum2.value # => 256
+accum3.value # => 30
 ```
