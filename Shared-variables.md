@@ -3,26 +3,20 @@
 Broadcast a read-only variable
 
 ```ruby
-# New broadcast with ID=1
-broadcast1 = $sc.broadcast('a', 1)
-
-# New broadcast with ID=2
-broadcast2 = $sc.broadcast('b', 2)
-
-# New broadcast
+broadcast1 = $sc.broadcast('a')
+broadcast2 = $sc.broadcast('b')
 broadcast3 = $sc.broadcast([1,2,3])
-broadcast3.id # => 3
 
 func = Proc.new do |part, index|
   [
-    Broadcast[1] * index,
-    Broadcast[2] * index,
-    Broadcast.get(3).reduce(:+)
+    broadcast1.value * index,
+    broadcast2.value * index,
+    broadcast3.value.reduce(:+)
   ]
 end
 
 rdd = $sc.parallelize(0..5, 4)
-rdd = rdd.broadcast(broadcast1, broadcast2).broadcast(broadcast3)
+rdd = rdd.bind(broadcast1: broadcast1, broadcast2: broadcast2, broadcast3: broadcast3)
 rdd = rdd.map_partitions_with_index(func)
 rdd.collect
 ```
