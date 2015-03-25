@@ -4,9 +4,8 @@ Linear regression is an approach for modeling the relationship between a scalar 
 
 - http://spark.apache.org/docs/latest/mllib-classification-regression.html
 
-### Implemented methods
 
-#### Least squares
+### Least squares
 
 
 
