@@ -56,7 +56,7 @@ SparseVector.new(4, [1, 3], [1.0, 5.5]).values
 
 ### Matrix
 
-- [matrix.rb](/ondra-m/ruby-spark/blob/master/lib/spark/mllib/matrix.rb)
+Matrix is reperesend by ruby's library Matrix and it's 2-dimensional.
 
 #### DenseMatrix
 
