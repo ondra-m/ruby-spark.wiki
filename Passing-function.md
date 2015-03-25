@@ -57,7 +57,7 @@ rdd.map(lambda{|x| x * 2}).map(lambda{|x| x * 2})
 
 ##### As Symbol
 
-Instead of using `.map(&:to_s)` or `lambda(&:to_s)` you can use this.
+Instead of using `.map(&:to_s)` or `lambda(&:to_s)` you can use.
 
 ```ruby
 rdd.map(:to_s)
