@@ -1,10 +1,14 @@
-A statistical technique for estimating the relationships among variables
+A statistical technique for estimating the relationships among variables.
+
+Linear regression is an approach for modeling the relationship between a scalar dependent variable y and one or more explanatory variables (or independent variable) denoted X.
 
 - http://spark.apache.org/docs/latest/mllib-classification-regression.html
 
 ### Implemented methods
 
-#### LinearRegressionWithSGD
+#### Least squares
+
+
 
 - [regression/linear.rb](/ondra-m/ruby-spark/blob/master/lib/spark/mllib/regression/linear.rb)
 
