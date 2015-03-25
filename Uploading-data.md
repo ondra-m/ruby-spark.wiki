@@ -1,18 +1,19 @@
-Single file
+Data can be upload as single file.
 
 ```ruby
 $sc.text_file(FILE, workers_num, custom_options)
 ```
 
-All files on directory
+All files on directory.
 
 ```ruby
 $sc.whole_text_files(DIRECTORY, workers_num, custom_options)
 ```
 
-Direct
+Direct. **Data** must be iterable.
 
 ```ruby
+$sc.parallelize(data, workers_num, custom_options)
 $sc.parallelize([1,2,3,4,5], workers_num, custom_options)
 $sc.parallelize(1..5, workers_num, custom_options)
 ```
