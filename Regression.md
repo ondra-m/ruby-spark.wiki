@@ -7,9 +7,11 @@ Linear regression is an approach for modeling the relationship between a scalar 
 
 #### Least squares
 
-- **method:** [LinearRegressionModel](http://www.rubydoc.info/github/ondra-m/ruby-spark/master/Spark/Mllib/LinearRegressionWithSGD)
-- **model:** [LinearRegressionModel](http://www.rubydoc.info/github/ondra-m/ruby-spark/master/Spark/Mllib/LinearRegressionModel)
-- **ruby:** [regression/linear.rb](/ondra-m/ruby-spark/blob/master/lib/spark/mllib/regression/linear.rb)
+An alternative regularized version of least squares
+
+- **method:** [LassoWithSGD](http://www.rubydoc.info/github/ondra-m/ruby-spark/master/Spark/Mllib/LassoWithSGD)
+- **model:** [LassoModel](http://www.rubydoc.info/github/ondra-m/ruby-spark/master/Spark/Mllib/LassoModel)
+- **ruby:** [regression/lasso.rb](/ondra-m/ruby-spark/blob/master/lib/spark/mllib/regression/lasso.rb)
 
 ```ruby
 data = [
@@ -33,9 +35,11 @@ lrm.predict(SparseVector.new(1, {0 => 1.0})) - 1 < 0.5
 # => true
 ```
 
-#### LassoWithSGD
+#### Lasso
 
-- [regression/lasso.rb](/ondra-m/ruby-spark/blob/master/lib/spark/mllib/regression/lasso.rb)
+- **method:** [LinearRegressionWithSGD](http://www.rubydoc.info/github/ondra-m/ruby-spark/master/Spark/Mllib/LinearRegressionWithSGD)
+- **model:** [LinearRegressionModel](http://www.rubydoc.info/github/ondra-m/ruby-spark/master/Spark/Mllib/LinearRegressionModel)
+- **ruby:** [regression/linear.rb](/ondra-m/ruby-spark/blob/master/lib/spark/mllib/regression/linear.rb)
 
 ```ruby
 data = [
