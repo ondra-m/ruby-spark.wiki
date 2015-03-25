@@ -45,6 +45,7 @@ Not all Proc can be transfered. Problem is with
 
 - more Procs on one line
 - format: `->(x){x * 3}`
+- format: `lambda(&:to_s)` (see next way)
 - dynamically allocated
 
 ```ruby
@@ -56,11 +57,15 @@ rdd.map(lambda{|x| x * 2}).map(lambda{|x| x * 2})
 
 ##### As Symbol
 
+Instead of using `.map(&:to_s)` or `lambda(&:to_s)` you can use this.
+
 ```ruby
 rdd.map(:to_s)
 ```
 
 ##### As Method
+
+Method have the same problems as Proc but `.bind` works there too.
 
 ```ruby
 def multiple(x)
