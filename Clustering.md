@@ -1,12 +1,15 @@
-More informations:
+Is the task of grouping a set of objects in such a way that objects in the same group (called a cluster) are more similar (in some sense or another) to each other than to those in other groups (clusters)
 
 - http://spark.apache.org/docs/latest/mllib-clustering.html
 
-### Implemented methods
 
-#### KMeans
+#### K-Means
 
-- [clustering/kmeans.rb](/ondra-m/ruby-spark/blob/master/lib/spark/mllib/clustering/kmeans.rb)
+K-Means clustering aims to partition n observations into k clusters in which each observation belongs to the cluster with the nearest mean, serving as a prototype of the cluster.
+
+- **method:** [KMeans](http://www.rubydoc.info/github/ondra-m/ruby-spark/master/Spark/Mllib/KMeans)
+- **model:** [KMeansModel](http://www.rubydoc.info/github/ondra-m/ruby-spark/master/Spark/Mllib/KMeansModel)
+- **ruby:** [clustering/kmeans.rb](/ondra-m/ruby-spark/blob/master/lib/spark/mllib/clustering/kmeans.rb)
 
 ```ruby
 data = [
@@ -25,9 +28,11 @@ model.predict([8.0, 9.0]) == model.predict([9.0, 8.0])
 # => true
 ```
 
-#### GaussianMixture
+#### Gaussian mixture
 
-- [clustering/gaussian_mixture.rb](/ondra-m/ruby-spark/blob/master/lib/spark/mllib/clustering/gaussian_mixture.rb)
+- **method:** [GaussianMixture](http://www.rubydoc.info/github/ondra-m/ruby-spark/master/Spark/Mllib/GaussianMixture)
+- **model:** [GaussianMixtureModel](http://www.rubydoc.info/github/ondra-m/ruby-spark/master/Spark/Mllib/GaussianMixtureModel)
+- **ruby:** [clustering/gaussian_mixture.rb](/ondra-m/ruby-spark/blob/master/lib/spark/mllib/clustering/gaussian_mixture.rb)
 
 ```ruby
 data = [
