@@ -1,6 +1,11 @@
 ### LabelPoint
 
-The features and labels of a data point.
+Class that represents the features and labels of a data point.
+
+- **label:** Label for this data point.
+- **features:** List of features for this data point.
+
+A data point is a local vector, either dense or sparse.
 
 - [label_point.rb](/ondra-m/ruby-spark/blob/master/lib/spark/mllib/regression/labeled_point.rb)
 
