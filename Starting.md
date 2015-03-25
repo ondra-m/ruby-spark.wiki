@@ -25,7 +25,7 @@ end
 Spark.start
 ```
 
-Context
+Context is available via.
 
 ```ruby
 Spark.context
@@ -34,7 +34,7 @@ Spark.sc
 
 ## Stopping
 
-Context is automatically stopped when program is ended but you can also use this
+Context is automatically stopped when program is ended but you can also use this. Than you can configure or start Spark again.
 
 ```ruby
 # Stop context, clear config and kill all workers
