@@ -23,7 +23,7 @@ Currently vector is represented by ruby's Vector library. Next version should su
 - [NMatrix](https://rubygems.org/gems/nmatrix)
 - [MDArray](https://rubygems.org/gems/mdarray)
 
-#### DenseVector
+##### DenseVector
 
 Dense vector is a vector in which most of the elements are non-zero.
 
@@ -37,7 +37,7 @@ DenseVector.new(1..5).values
 # => [1, 2, 3, 4, 5]
 ```
 
-#### SparseVector
+##### SparseVector
 
 Sparse vector is a vector in which most of the elements are zero. Its vector represented by an index array and an value array.
 
@@ -58,7 +58,7 @@ SparseVector.new(4, [1, 3], [1.0, 5.5]).values
 
 Matrix is reperesend by ruby's library Matrix and it's 2-dimensional.
 
-#### DenseMatrix
+##### DenseMatrix
 
 ```ruby
 # DenseMatrix.new(rows, cols, values)
@@ -67,7 +67,7 @@ DenseMatrix.new(2, 3, [[1,2,3], [4,5,6]]).values
 # => [[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]]
 ```
 
-#### SparseMatrix
+##### SparseMatrix
 
 <dl>
   <dt>col_pointers</dt>
