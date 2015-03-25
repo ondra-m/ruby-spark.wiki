@@ -1,7 +1,7 @@
-You can use Ruby Spark via interactive shell
+You can use Ruby Spark via interactive shell. Shell is using pry console.
 
 ```
-$ ruby-spark pry
+$ ruby-spark shell
 ```
 
 Or on existing project
