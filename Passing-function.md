@@ -17,9 +17,11 @@ proc = lambda{|x| x * number}
 proc.to_source # => "proc { |x| (x * number) }"
 ```
 
-Bind is RDD method which allow you to attach objects for workers.
+Bind is RDD method which allow you to attach objects for workers. All object must be serializable by Marshal.
 
 ```ruby
+# rdd.bind(METHOD_ON_WORKER => OBJECT)
+
 number = 3
 proc = lambda{|x| x * number}
 
