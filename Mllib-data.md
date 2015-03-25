@@ -17,7 +17,7 @@ LabelPoint.new(5.0, SparseVector.new(5, {1 => 1.0, 3 => 5.5}))
 
 ### Vector
 
-Currently vector is represented by ruby Vector library. Next version should support more implementations
+Currently vector is represented by ruby's Vector library. Next version should support more implementations
 
 - [NArray](https://rubygems.org/gems/narray)
 - [NMatrix](https://rubygems.org/gems/nmatrix)
