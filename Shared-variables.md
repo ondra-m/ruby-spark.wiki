@@ -1,6 +1,10 @@
+Normally every worker have own copy of data but these variables are copied to each machine
+
 ## Broadcast
 
-Broadcast a read-only variable
+Broadcast variables allow the programmer to keep a read-only variable cached on each machine rather than shipping a copy of it with tasks. They can be used, for example, to give every node a copy of a large input dataset in an efficient manner.
+
+Distributing variables is part of Scala Spark.
 
 ```ruby
 broadcast1 = $sc.broadcast('a')
