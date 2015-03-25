@@ -1,4 +1,4 @@
-Normally every worker have own copy of data but these variables are copied to each machine
+Normally every worker have own copy of data but these variables are copied to each machine.
 
 ## Broadcast
 
