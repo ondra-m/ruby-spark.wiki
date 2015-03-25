@@ -4,7 +4,7 @@ You can use Ruby Spark via interactive shell. Shell is using pry console.
 $ ruby-spark shell
 ```
 
-Or on existing project
+Adding spark to ruby project. Minimal steps:
 
 ```ruby
 require 'ruby-spark'
