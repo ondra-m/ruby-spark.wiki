@@ -7,10 +7,9 @@ Linear regression is an approach for modeling the relationship between a scalar 
 
 #### Least squares
 
-- **method:** `LinearRegressionWithSGD`
-- **model:** `LinearRegressionModel`
+- **method:** [LinearRegressionModel](http://www.rubydoc.info/github/ondra-m/ruby-spark/master/Spark/Mllib/LinearRegressionWithSGD)
+- **model:** [LinearRegressionModel](http://www.rubydoc.info/github/ondra-m/ruby-spark/master/Spark/Mllib/LinearRegressionModel)
 - **ruby:** [regression/linear.rb](/ondra-m/ruby-spark/blob/master/lib/spark/mllib/regression/linear.rb)
-- **doc:** [LinearRegressionModel](http://www.rubydoc.info/github/ondra-m/ruby-spark/master/Spark/Mllib/LinearRegressionWithSGD)
 
 ```ruby
 data = [
