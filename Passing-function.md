@@ -29,17 +29,23 @@ rdd.map(proc).bind(number: number)
 ```
 
 
-### You can send a function to worker in 4 way
+#### You can send a function to worker in 4 way
 
-#### As String
+##### As String
+
+String muset represent Proc.
 
 ```ruby
 rdd.map('lambda{|x| x * 2}')
 ```
 
-#### As Proc
+##### As Proc
 
-The same as example above. However not all Proc can be transfered.
+Not all Proc can be transfered. Problem is with
+
+- more Procs on one line
+- format: `->(x){x * 3}`
+- dynamically allocated
 
 ```ruby
 rdd.map(lambda{|x| x * 2})
@@ -48,13 +54,13 @@ rdd.map(lambda{|x| x * 2})
 rdd.map(lambda{|x| x * 2}).map(lambda{|x| x * 2})
 ```
 
-#### As Symbol
+##### As Symbol
 
 ```ruby
 rdd.map(:to_s)
 ```
 
-#### As Method
+##### As Method
 
 ```ruby
 def multiple(x)
