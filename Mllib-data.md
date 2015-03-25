@@ -39,7 +39,7 @@ DenseVector.new(1..5).values
 
 #### SparseVector
 
-Dense vector is a vector in which most of the elements are non-zero.
+Sparse vector is a vector in which most of the elements are zero. Its vector represented by an index array and an value array.
 
 ```ruby
 # SparseVector.new(size, values_or_indices, values)
