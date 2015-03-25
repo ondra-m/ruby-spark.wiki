@@ -17,7 +17,11 @@ LabelPoint.new(5.0, SparseVector.new(5, {1 => 1.0, 3 => 5.5}))
 
 ### Vector
 
-- [vector.rb](/ondra-m/ruby-spark/blob/master/lib/spark/mllib/vector.rb)
+Currently vector is represented by ruby Vector library. Next version should support more implementations
+
+- [NArray](https://rubygems.org/gems/narray)
+- [NMatrix](https://rubygems.org/gems/nmatrix)
+- [MDArray](https://rubygems.org/gems/mdarray)
 
 #### DenseVector
 
