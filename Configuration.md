@@ -1,4 +1,4 @@
-There are 3 way to configure ruby-spark and spark.
+There are 3 way to configure ruby-spark and spark. Configuration can be changed before creating context. After that config is read-only.
 
 - [Default configuration](/ondra-m/ruby-spark/blob/master/lib/spark/config.rb)
 
@@ -19,6 +19,8 @@ Spark.config do
   set 'spark.ruby.batch_size', 100
   set 'spark.ruby.serializer', 'oj'
 end
+
+Spark.config.set('spark.ruby.batch_size', 100)
 ```
 
 ### During data uploading
