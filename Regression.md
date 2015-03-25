@@ -1,4 +1,4 @@
-More informations:
+A statistical technique for estimating the relationships among variables
 
 - http://spark.apache.org/docs/latest/mllib-classification-regression.html
 
