@@ -5,11 +5,11 @@ Linear regression is an approach for modeling the relationship between a scalar 
 - http://spark.apache.org/docs/latest/mllib-classification-regression.html
 
 
-### Least squares
+#### Least squares
 
-
-
-- [regression/linear.rb](/ondra-m/ruby-spark/blob/master/lib/spark/mllib/regression/linear.rb)
+- **method:** `LinearRegressionWithSGD`
+- **model:** `LinearRegressionModel`
+- **ruby:** [regression/linear.rb](/ondra-m/ruby-spark/blob/master/lib/spark/mllib/regression/linear.rb)
 
 ```ruby
 data = [
