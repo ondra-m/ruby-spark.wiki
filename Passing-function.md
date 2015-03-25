@@ -1,4 +1,4 @@
-On ruby you cannot do something like this
+Serializating method and passing them to other process is difficult on Ruby. For example you cannot do something like this.
 
 ```ruby
 proc = Proc.new do |x|
@@ -8,9 +8,16 @@ end
 Marshal.dump(proc)
 ```
 
-So, Proc and Method are serialized as string using this library
+Proc and Method are serialized as string using [Sourcify](https://github.com/ngty/sourcify) library. Other problem is that the library does not support closures. Howwver there is small workaround by using `.bind` method.
 
-- [Sourcify](https://github.com/ngty/sourcify)
+```
+number = 3
+proc = lambda{|x| x * number}
+
+proc.to_source # => "proc { |x| (x * number) }"
+```
+
+
 
 ### You can send a function to worker in 4 way
 
