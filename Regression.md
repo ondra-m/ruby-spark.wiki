@@ -40,7 +40,7 @@ An alternative regularized version of least squares
 - **method:** [LassoWithSGD](http://www.rubydoc.info/github/ondra-m/ruby-spark/master/Spark/Mllib/LassoWithSGD)
 - **model:** [LassoModel](http://www.rubydoc.info/github/ondra-m/ruby-spark/master/Spark/Mllib/LassoModel)
 - **ruby:** [regression/lasso.rb](/ondra-m/ruby-spark/blob/master/lib/spark/mllib/regression/lasso.rb)
-- 
+
 ```ruby
 data = [
   LabeledPoint.new(0.0, [0.0]),
@@ -60,9 +60,13 @@ lrm.predict(SparseVector.new(1, {0 => 1.0})) - 1 < 0.5
 # => true
 ```
 
-#### RidgeRegressionWithSGD
+#### Ridge
 
-- [regression/ridge.rb](/ondra-m/ruby-spark/blob/master/lib/spark/mllib/regression/ridge.rb)
+For non-linear least-squares problems.
+
+- **method:** [RidgeRegressionWithSGD](http://www.rubydoc.info/github/ondra-m/ruby-spark/master/Spark/Mllib/RidgeRegressionWithSGD)
+- **model:** [RidgeRegressionModel](http://www.rubydoc.info/github/ondra-m/ruby-spark/master/Spark/Mllib/RidgeRegressionModel)
+- **ruby:** [regression/ridge.rb](/ondra-m/ruby-spark/blob/master/lib/spark/mllib/regression/ridge.rb)
 
 ```ruby
 data = [
