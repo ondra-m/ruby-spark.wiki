@@ -8,15 +8,23 @@ end
 Marshal.dump(proc)
 ```
 
-Proc and Method are serialized as string using [Sourcify](https://github.com/ngty/sourcify) library. Problem is that the library does not support closures. Howwver there is small workaround by using `.bind` method.
+Proc and Method are serialized as string using [Sourcify](https://github.com/ngty/sourcify) library. Problem is that the library does not support closures. However there is small workaround by using `.bind` method.
 
-```
+```ruby
 number = 3
 proc = lambda{|x| x * number}
 
 proc.to_source # => "proc { |x| (x * number) }"
 ```
 
+Bind is RDD method which allow you to attach objects for workers.
+
+```ruby
+number = 3
+proc = lambda{|x| x * number}
+
+rdd.map(proc).bind(number: number)
+```
 
 
 ### You can send a function to worker in 4 way
