@@ -5,9 +5,7 @@ Class that represents the features and labels of a data point.
 - **label:** Label for this data point.
 - **features:** List of features for this data point.
 
-A data point is a local vector, either dense or sparse.
-
-- [label_point.rb](/ondra-m/ruby-spark/blob/master/lib/spark/mllib/regression/labeled_point.rb)
+A data point is a local vector, either dense or sparse. In MLlib, labeled points are used in supervised learning algorithms. For binary classification, a label should be either 0 (negative) or 1 (positive). For multiclass classification, labels should be class indices starting from zero: 0, 1, 2.
 
 ```ruby
 # LabelPoint.new(label, features)
