@@ -8,7 +8,7 @@ end
 Marshal.dump(proc)
 ```
 
-Proc and Method are serialized as string using [Sourcify](https://github.com/ngty/sourcify) library. Other problem is that the library does not support closures. Howwver there is small workaround by using `.bind` method.
+Proc and Method are serialized as string using [Sourcify](https://github.com/ngty/sourcify) library. Problem is that the library does not support closures. Howwver there is small workaround by using `.bind` method.
 
 ```
 number = 3
