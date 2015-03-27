@@ -4,7 +4,7 @@ Spark revolves around the concept of a resilient distributed dataset (RDD), whic
 For currently supported methods check
 
 - [rdd.rb](/ondra-m/ruby-spark/blob/master/lib/spark/rdd.rb)
-- ruby-doc.org
+- [Ruby-doc](http://www.rubydoc.info/github/ondra-m/ruby-spark/master/Spark/RDD)
 
 ### Examples
 
