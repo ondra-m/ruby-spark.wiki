@@ -15,7 +15,7 @@ Spark::Mllib::LinearRegressionWithSGD.train(...)
 but if you just want using `LinearRegressionWithSGD` you can import all mllib classes to specific object (by default to Object).
 
 ```ruby
-Spark:Mllib.import(CLASS) # default CLASS is Object
+Spark::Mllib.import(CLASS) # default CLASS is Object
 
 LinearRegressionWithSGD.train(...)
 ```
