@@ -1,21 +1,27 @@
 Spark revolves around the concept of a resilient distributed dataset (RDD), which is a fault-tolerant collection of elements that can be operated on in parallel. There are two ways to create RDDs: parallelizing an existing collection in your driver program, or referencing a dataset in an external storage system, such as a shared filesystem, HDFS, HBase, or any data source offering a Hadoop InputFormat.
 
-
 For currently supported methods check
 
 - [rdd.rb](/ondra-m/ruby-spark/blob/master/lib/spark/rdd.rb)
 - [Ruby-doc](http://www.rubydoc.info/github/ondra-m/ruby-spark/master/Spark/RDD)
 
+RDD methods are also available in lower camel case format.
+
+```ruby
+rdd.flat_map(...)
+rdd.flatMap(...)
+```
+
 ### Examples
 
-Sum of numbers
+##### Sum of numbers
 
 ```ruby
 $sc.parallelize(0..10).sum
 # => 55
 ```
 
-Words count
+##### Words count
 
 ```ruby
 rdd = $sc.text_file(PATH)
@@ -27,14 +33,14 @@ rdd = rdd.flat_map(lambda{|line| line.split})
 rdd.collect_as_hash
 ```
 
-To string
+##### To string
 
 ```ruby
 rdd = $sc.parallelize(0..10)
 rdd.map(:to_s).collect
 ```
 
-Bind object
+##### Bind object
 
 ```ruby
 replace_to = '***'
@@ -54,7 +60,7 @@ rdd = rdd.bind(replace_to: replace_to)
 rdd.collect
 ```
 
-Caching
+##### Caching
 
 ```ruby
 rdd = $sc.parallelize(0...5, 1).map(lambda{|x| sleep(1); x})
