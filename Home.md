@@ -6,7 +6,7 @@
 
 ### Usage
 
-- [Loading data](Uploading-data)
+- [Loading data](Loading-data)
 - [Passing function](Passing-function)
 - [RDD](RDD)
 - [Shared variables](Shared-variables)
