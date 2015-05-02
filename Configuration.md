@@ -5,10 +5,30 @@ There are 3 way to configure ruby-spark and spark. Configuration can be changed 
 ### By environment variable
 
 ```bash
-SPARK_RUBY_SERIALIZER="oj" bin/ruby-spark pry
+SPARK_RUBY_SERIALIZER="oj" ruby-spark shell
 ```
 
-### By configuration
+### By property file
+
+Content of property file:
+```
+# This is just a comment
+spark.ruby.serializer         oj
+spark.ruby.batch_size         4096
+spark.ruby.executor.options   -W1
+```
+
+```bash
+# For shell
+ruby-spark shell --properties-file conf.conf
+```
+
+```ruby
+# In ruby
+Spark.config.from_file(FILE_PATH)
+```
+
+### Direct
 
 This muts be done before starting.
 
@@ -41,22 +61,6 @@ $sc.parallelize(1..10, 3, serializer: "oj")
 </thead>
 <tbody>
   <tr>
-    <td>spark.ruby.worker_type</td>
-    <td><i>depend on system</i></td>
-    <td>
-      Type of workers.
-      <br>
-      <b>process</b>: new workers are created by fork function<br>
-      <b>thread</b>: worker is represented as thread<br>
-      <b>simple</b>: new workers are created by opening new script
-    </td>
-  </tr>
-  <tr>
-    <td>spark.ruby.worker_arguments</td>
-    <td><i>depend on system</i></td>
-    <td>Arguments which will be passed to ruby command</td>
-  </tr>
-  <tr>
     <td>spark.ruby.parallelize_strategy</td>
     <td>inplace</td>
     <td>
@@ -81,6 +85,50 @@ $sc.parallelize(1..10, 3, serializer: "oj")
     <td>spark.ruby.batch_size</td>
     <td>1024</td>
     <td>Number of items which will be serialized and send as one item</td>
+  </tr>
+
+  <tr>
+    <td>spark.ruby.worker.type</td>
+    <td><i>process</i></td>
+    <td>
+      Type of workers.
+      <br>
+      <b>process</b>: new workers are created by fork function<br>
+      <b>thread</b>: worker is represented as thread<br>
+    </td>
+  </tr>
+  <tr>
+    <td>spark.ruby.worker.env.[VARIABLE]</td>
+    <td><i></i></td>
+    <td>Environment variables for ruby scripts.</td>
+  </tr>
+  <tr>
+    <td>spark.ruby.executor.uri</td>
+    <td><i></i></td>
+    <td>
+      Where is located ruby-spark gem.
+      Is field is empty - executor will use installed gem.
+    </td>
+  </tr>
+  <tr>
+    <td>spark.ruby.executor.command</td>
+    <td><i>%s</i></td>
+    <td>
+      Command template for ruby script execution.
+      Can be useful if you are using some ruby version manager.
+      <br>
+      <br>
+      <b>Rbenv:</b><br>
+      <i>bash --norc -i -c "export HOME=/home/user; cd; source .bashrc; %s"</i>
+      <br>
+      <br>
+      Template must contain '%s' which represent origin ruby command.
+    </td>
+  </tr>
+  <tr>
+    <td>spark.ruby.executor.options</td>
+    <td><i></i></td>
+    <td>Ruby options for scripts.</td>
   </tr>
 </tbody>
 </table>
