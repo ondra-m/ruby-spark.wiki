@@ -3,6 +3,7 @@
 - [Installation](Installation)
 - [Configuration](Configuration)
 - [Starting](Starting)
+- [Cluster](Cluster)
 
 ### Usage
 
