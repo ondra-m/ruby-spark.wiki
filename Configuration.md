@@ -98,11 +98,6 @@ $sc.parallelize(1..10, 3, serializer: "oj")
     </td>
   </tr>
   <tr>
-    <td>spark.ruby.worker.env.[VARIABLE]</td>
-    <td><i></i></td>
-    <td>Environment variables for ruby scripts.</td>
-  </tr>
-  <tr>
     <td>spark.ruby.executor.uri</td>
     <td><i></i></td>
     <td>
@@ -129,6 +124,11 @@ $sc.parallelize(1..10, 3, serializer: "oj")
     <td>spark.ruby.executor.options</td>
     <td><i></i></td>
     <td>Ruby options for scripts.</td>
+  </tr>
+  <tr>
+    <td>spark.ruby.executor.env.[VARIABLE]</td>
+    <td><i></i></td>
+    <td>Environment variables for ruby scripts.</td>
   </tr>
 </tbody>
 </table>
