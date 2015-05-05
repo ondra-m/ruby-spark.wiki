@@ -66,6 +66,7 @@ $sc.parallelize(1..10, 3, serializer: "oj")
     <td>
       What happen with Array during parallelize method
       <br>
+      <br>
       <b>inplace</b>: an array is converted using choosen serializer<br>
       <b>deep_copy</b>: and array is cloned first to prevent changin the original data
     </td>
@@ -76,7 +77,8 @@ $sc.parallelize(1..10, 3, serializer: "oj")
     <td>
       Default serializer
       <br>
-      <b>marshal</b>: ruby's default (slowest)
+      <br>
+      <b>marshal</b>: ruby's default (slowest)<br>
       <b>oj</b>: faster than marshal but doesn't work on jruby<br>
       <b>message_pack</b>: fastest but cannot serialize large numbers and some objects
     </td>
@@ -92,6 +94,7 @@ $sc.parallelize(1..10, 3, serializer: "oj")
     <td><i>process</i></td>
     <td>
       Type of workers.
+      <br>
       <br>
       <b>process</b>: new workers are created by fork function<br>
       <b>thread</b>: worker is represented as thread<br>
