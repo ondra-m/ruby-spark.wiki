@@ -12,19 +12,58 @@ rdd.flat_map(...)
 rdd.flatMap(...)
 ```
 
+Methods can be divided into 2 groups:
+
+- **Transformations:** append new operation to current RDD and return new
+  - `map`
+  - `flat_map`
+  - `map_partitions`
+  - `...`
+- **Actions:** add operation and start calculations
+  - `count`
+  - `take`
+  - `collect`
+  - `...`
+
+### Transformations
+
+Add new function to current RDD and return new RDD which contains all previously defined functions.
+
+```ruby
+rdd = sc.parallelize(...) # => Spark::RDD
+
+rdd = rdd.map(lambda{|x| x*2}) # => Spark::PipelinedRDD
+rdd = rdd.filter(lambda{|x| x > 2})
+rdd = rdd.cartesian(rdd)
+...
+```
+
+To start a calculation you need to call some action (e.g. `.collect`).
+
+### Actions
+
+Start computations. May also add some own functionality.
+
+```ruby
+rdd.collect
+rdd.reduce(lambda{|sum, x| sum+x})
+rdd.take_sample(true, 10)
+...
+```
+
 ### Examples
 
 ##### Sum of numbers
 
 ```ruby
-$sc.parallelize(0..10).sum
+sc.parallelize(0..10).sum
 # => 55
 ```
 
 ##### Words count
 
 ```ruby
-rdd = $sc.text_file(PATH)
+rdd = sc.text_file(PATH)
 
 rdd = rdd.flat_map(lambda{|line| line.split})
          .map(lambda{|word| [word, 1]})
@@ -36,7 +75,7 @@ rdd.collect_as_hash
 ##### To string
 
 ```ruby
-rdd = $sc.parallelize(0..10)
+rdd = sc.parallelize(0..10)
 rdd.map(:to_s).collect
 ```
 
@@ -53,7 +92,7 @@ def replacing(word)
   end
 end
 
-rdd = $sc.text_file('text.txt')
+rdd = sc.text_file('text.txt')
 rdd = rdd.flat_map(lambda{|line| line.split})
 rdd = rdd.map(method(:replacing))
 rdd = rdd.bind(replace_to: replace_to)
@@ -63,7 +102,7 @@ rdd.collect
 ##### Caching
 
 ```ruby
-rdd = $sc.parallelize(0...5, 1).map(lambda{|x| sleep(1); x})
+rdd = sc.parallelize(0...5, 1).map(lambda{|x| sleep(1); x})
 
 rdd.collect # waiting 5s
 
