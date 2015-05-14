@@ -1,3 +1,16 @@
+### Custom serializer
+
+Every RDD will be serialized by the same serializer defined on `spark.ruby.serializer*` options. If you want to have custom serializer for some RDD you can build one.
+
+- All serializers can be found at [RubyDoc.info](http://www.rubydoc.info/github/ondra-m/ruby-spark/Spark/Serializer)
+
+```ruby
+# First way
+marshal1 = Spark::Serializer::Marshal.new
+```
+
+### Uploading data
+
 Data can be upload as single file.
 
 ```ruby
@@ -29,8 +42,6 @@ sc.parallelize(1..5, workers_num, serializer=nil)
 
   <dt>serializer</dt>
   <dd>
-    ```
-    wefwef
-    ```
+    Custom serializer.
   </dd>
 </dl>
