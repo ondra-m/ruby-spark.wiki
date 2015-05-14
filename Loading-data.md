@@ -7,6 +7,14 @@ Every RDD will be serialized by the same serializer defined on `spark.ruby.seria
 ```ruby
 # First way
 marshal1 = Spark::Serializer::Marshal.new
+compressed1 = Spark::Serializer::Compressed.new(marshal1)
+serializer = Spark::Serializer::AutoBatched.new(compressed1)
+
+# Second way
+serializer = Spark::Serializer.build { auto_batched(compressed(marshal)) }
+
+# Third way
+serializer = Spark::Serializer.build("auto_batched(compressed(marshal))")
 ```
 
 ### Uploading data
