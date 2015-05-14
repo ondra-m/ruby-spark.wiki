@@ -15,7 +15,7 @@ Content of property file:
 # This is just a comment
 spark.ruby.serializer              oj
 spark.ruby.serializer.batch_size   4096
-spark.ruby.executor.options       -W1
+spark.ruby.executor.options        -W1
 ```
 
 ```bash
@@ -61,34 +61,27 @@ $sc.parallelize(1..10, 3, serializer)
 </thead>
 <tbody>
   <tr>
-    <td>spark.ruby.parallelize_strategy</td>
-    <td>inplace</td>
-    <td>
-      What happen with Array during parallelize method
-      <br>
-      <br>
-      <b>inplace</b>: an array is converted using choosen serializer<br>
-      <b>deep_copy</b>: and array is cloned first to prevent changin the original data
-    </td>
-  </tr>
-  <tr>
     <td>spark.ruby.serializer</td>
     <td>marshal</td>
     <td>
       Default serializer
       <br>
       <br>
-      <b>marshal</b>: ruby's default (slowest)<br>
+      <b>marshal</b>: ruby's default (slowest but can serialize everything)<br>
       <b>oj</b>: faster than marshal but doesn't work on jruby<br>
       <b>message_pack</b>: fastest but cannot serialize large numbers and some objects
     </td>
   </tr>
   <tr>
-    <td>spark.ruby.batch_size</td>
+    <td>spark.ruby.serializer.batch_size</td>
     <td>1024</td>
     <td>Number of items which will be serialized and send as one item</td>
   </tr>
-
+  <tr>
+    <td>spark.ruby.serializer.compress</td>
+    <td><i>false</i></td>
+    <td>Compress serilized bytes</td>
+  </tr>
   <tr>
     <td>spark.ruby.worker.type</td>
     <td><i>process</i></td>
