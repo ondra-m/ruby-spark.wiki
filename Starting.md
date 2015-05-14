@@ -19,8 +19,8 @@ require 'ruby-spark'
 Spark.load_lib(spark_home)
 Spark.config do
   set_app_name 'RubySpark'
-  set 'spark.ruby.batch_size', 100
   set 'spark.ruby.serializer', 'oj'
+  set 'spark.ruby.serializer.batch_size', 100
 end
 Spark.start
 ```
