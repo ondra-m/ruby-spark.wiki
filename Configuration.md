@@ -40,7 +40,7 @@ Spark.config do
   set 'spark.ruby.serializer.batch_size', 100
 end
 
-Spark.config.set('spark.ruby.batch_size', 100)
+Spark.config.set('spark.ruby.serializer.batch_size', 100)
 ```
 
 ### During data uploading
