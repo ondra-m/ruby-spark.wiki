@@ -46,7 +46,7 @@ Spark.config.set('spark.ruby.serializer.batch_size', 100)
 ### During data uploading
 
 ```ruby
-$sc.parallelize(1..10, 3, serializer)
+sc.parallelize(1..10, 3, serializer)
 ```
 
 ### Ruby configuration in Spark
