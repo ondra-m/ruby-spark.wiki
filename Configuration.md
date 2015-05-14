@@ -75,7 +75,10 @@ sc.parallelize(1..10, 3, serializer)
   <tr>
     <td>spark.ruby.serializer.batch_size</td>
     <td>1024</td>
-    <td>Number of items which will be serialized and send as one item</td>
+    <td>
+      Number of items which will be serialized and send as one item.<br>
+      If size should be calculated automatically use: <b><i>auto</i></b>
+    </td>
   </tr>
   <tr>
     <td>spark.ruby.serializer.compress</td>
