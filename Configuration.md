@@ -13,9 +13,9 @@ SPARK_RUBY_SERIALIZER="oj" ruby-spark shell
 Content of property file:
 ```
 # This is just a comment
-spark.ruby.serializer         oj
-spark.ruby.batch_size         4096
-spark.ruby.executor.options   -W1
+spark.ruby.serializer              oj
+spark.ruby.serializer.batch_size   4096
+spark.ruby.executor.options       -W1
 ```
 
 ```bash
@@ -34,10 +34,10 @@ This muts be done before starting.
 
 ```ruby
 Spark.config do
-  set_app_name "RubySpark"
-  set_master "local[*]"
-  set 'spark.ruby.batch_size', 100
+  set_app_name 'RubySpark'
+  set_master 'local[*]'
   set 'spark.ruby.serializer', 'oj'
+  set 'spark.ruby.serializer.batch_size', 100
 end
 
 Spark.config.set('spark.ruby.batch_size', 100)
@@ -46,7 +46,7 @@ Spark.config.set('spark.ruby.batch_size', 100)
 ### During data uploading
 
 ```ruby
-$sc.parallelize(1..10, 3, serializer: "oj")
+$sc.parallelize(1..10, 3, serializer)
 ```
 
 ### Ruby configuration in Spark
