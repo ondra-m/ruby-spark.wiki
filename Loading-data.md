@@ -22,21 +22,21 @@ serializer = Spark::Serializer.build("auto_batched(compressed(marshal))")
 Data can be upload as single file.
 
 ```ruby
-sc.text_file(FILE, workers_num, serializer=nil)
+rdd = sc.text_file(FILE, workers_num, serializer=nil)
 ```
 
 All files on directory.
 
 ```ruby
-sc.whole_text_files(DIRECTORY, workers_num, serializer=nil)
+rdd = sc.whole_text_files(DIRECTORY, workers_num, serializer=nil)
 ```
 
-Direct. **Data** must be iterable.
+Direct. Data must be iterable and choosen serializer must be able to serialized them.
 
 ```ruby
-sc.parallelize(data, workers_num, serializer=nil)
-sc.parallelize([1,2,3,4,5], workers_num, serializer=nil)
-sc.parallelize(1..5, workers_num, serializer=nil)
+rdd = sc.parallelize(data, workers_num, serializer=nil)
+rdd = sc.parallelize([1,2,3,4,5], workers_num, serializer=nil)
+rdd = sc.parallelize(1..5, workers_num, serializer=nil)
 ```
 
 ### Options
