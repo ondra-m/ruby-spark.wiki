@@ -7,9 +7,9 @@ Broadcast variables allow the programmer to keep a read-only variable cached on 
 Distributing variables is part of Scala Spark.
 
 ```ruby
-broadcast1 = $sc.broadcast('a')
-broadcast2 = $sc.broadcast('b')
-broadcast3 = $sc.broadcast([1,2,3])
+broadcast1 = sc.broadcast('a')
+broadcast2 = sc.broadcast('b')
+broadcast3 = sc.broadcast([1,2,3])
 
 func = Proc.new do |part, index|
   [
@@ -19,7 +19,7 @@ func = Proc.new do |part, index|
   ]
 end
 
-rdd = $sc.parallelize(0..5, 4)
+rdd = sc.parallelize(0..5, 4)
 rdd = rdd.bind(broadcast1: broadcast1, broadcast2: broadcast2, broadcast3: broadcast3)
 rdd = rdd.map_partitions_with_index(func)
 rdd.collect
@@ -59,7 +59,7 @@ func = Proc.new do |_, index|
   accum3.add(index * 10)
 end
 
-rdd = $sc.parallelize(0..4, 4)
+rdd = sc.parallelize(0..4, 4)
 rdd = rdd.bind(accum1: accum1, accum2: accum2, accum3: accum3)
 rdd = rdd.map_partitions_with_index(func)
 rdd.collect
