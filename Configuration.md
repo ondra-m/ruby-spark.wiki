@@ -1,4 +1,4 @@
-There are 3 way to configure ruby-spark and spark. Configuration can be changed before creating context. After that config is read-only.
+There are several ways how to configure ruby-spark and spark. Configuration can be changed before creating context. After that config is read-only.
 
 - [Default configuration](/ondra-m/ruby-spark/blob/master/lib/spark/config.rb)
 
@@ -27,6 +27,10 @@ ruby-spark shell --properties-file conf.conf
 # In ruby
 Spark.config.from_file(FILE_PATH)
 ```
+
+#### Global property file
+
+The **~/.ruby-spark.conf** contains default configuration which is always loaded. File is automatically created during the first run. There is for example path to target folder.
 
 ### Direct
 
@@ -94,14 +98,6 @@ sc.parallelize(1..10, 3, serializer)
       <br>
       <b>process</b>: new workers are created by fork function<br>
       <b>thread</b>: worker is represented as thread<br>
-    </td>
-  </tr>
-  <tr>
-    <td>spark.ruby.executor.uri</td>
-    <td><i></i></td>
-    <td>
-      Where is located ruby-spark gem.
-      Is field is empty - executor will use installed gem.
     </td>
   </tr>
   <tr>
