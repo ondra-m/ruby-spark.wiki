@@ -3,7 +3,7 @@ Spark revolves around the concept of a resilient distributed dataset (RDD), whic
 For currently supported methods check
 
 - [rdd.rb](/ondra-m/ruby-spark/blob/master/lib/spark/rdd.rb)
-- [Ruby-doc](http://www.rubydoc.info/github/ondra-m/ruby-spark/master/Spark/RDD)
+- [Rubydoc](http://www.rubydoc.info/github/ondra-m/ruby-spark/master/Spark/RDD)
 
 RDD methods are also available in lower camel case format.
 
@@ -15,13 +15,20 @@ rdd.flatMap(...)
 Methods can be divided into 2 groups:
 
 - **Transformations:** append new operation to current RDD and return new
-  - `map`
-  - `flat_map`
-  - `map_partitions`
+  - `map(function)`
+  - `flat_map(function)`
+  - `map_partitions(function)`
+  - `filter(function)`
+  - `cartesian(other)`
+  - `intersection(other)`
+  - `sample(with_replacement, fraction, seed)`
+  - `group_by_key(num_partitions)`
   - `...`
 - **Actions:** add operation and start calculations
-  - `count`
-  - `take`
+  - `take(count)`
+  - `reduce(function)`
+  - `aggregate(zero_value, seq_op, comb_op)`
+  - `histogram(buckets)`
   - `collect`
   - `...`
 
