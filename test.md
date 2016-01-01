@@ -38,7 +38,7 @@ $ ruby-spark build
 You can use Ruby Spark via interactive shell
 
 ```
-$ ruby-spark pry
+$ ruby-spark shell
 ```
 
 Or on existing project
